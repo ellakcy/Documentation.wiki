@@ -47,7 +47,6 @@ in order to register with the ACME server at
 https://acme-v01.api.letsencrypt.org/directory
 -------------------------------------------------------------------------------
 (A)gree/(C)ancel: A
-```
 
 We were unable to find a vhost with a ServerName or Address of www.ellak.org.
 Which virtual host would you like to choose?
