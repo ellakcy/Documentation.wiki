@@ -28,7 +28,7 @@ docker commit wordpress ellak-cy/wordpress-with-certbot
 docker stop wordpress
 ```
 
-### Start the new container with 443 enabled
+### Start the new container with port 443 enabled
 
 ```
 docker run -d --name wordpress-certbot --link mysql:mysql -p 80:80 -p 443:443 ellak-cy/wordpress-with-certbot
