@@ -10,9 +10,7 @@ docker exec -ti wordpress /bin/bash
 ### Add backports repo
 
 ```
-cat >> /etc/apt/sources.list << EOF
-deb http://ftp.debian.org/debian jessie-backports main
-EOF
+echo "deb http://ftp.debian.org/debian jessie-backports main" >> /etc/apt/sources.list
 ```
 
 ### Install certbot
