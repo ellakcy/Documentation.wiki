@@ -118,6 +118,6 @@ When Developing your custom image the following commands may be found helpfull.
 
 Command | Description
 --- | ---
-docker rm $(docker ps -a | awk "{print $1}") | We delete all non running containers
-docker stop $(docker ps -a | awk "{print $1}") | We stop all running containers
+docker rm $(docker ps -a \| awk "{print $1}") | We delete all non running containers
+docker stop $(docker ps -a \| awk "{print $1}") | We stop all running containers
 
