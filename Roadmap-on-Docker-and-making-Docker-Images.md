@@ -1,0 +1,123 @@
+#What is docker
+Docker is the technology that allows you to isolate the execution of applications into separate, portable and scalable execution environments having minimum affect on the mail system. You can consider them as lightweight virtual machines.
+
+Please keep in mind that:
+* *image*: Is the "recipe" for a docker container. Similar to a Virtual Machine image but different.
+* *container*: Is your image being active and running.
+
+#How can I install it to my system:
+Please have a look on: https://docs.docker.com/engine/installation/
+
+#How a Docker image is created:
+All images are described by a specific file, named *Dockerfile*, and it has a specific syntax. For the syntax please have a look at: https://docs.docker.com/engine/reference/builder/ . 
+For authoring Dockerfiles [Atom](http://atom.io) editor with [language-docker](https://atom.io/packages/language-docker) plugin.
+
+After authoring the Dockerfile you can build it by running the following commands (on a GNU/Linux or similar environment):
+```
+cd ^Project path^
+docker build --no-cache .
+```
+
+Please keep in mind that on Dockerfile the Last entry must be a `RUN` one, and  with that the container runs the desired software on the **foreground** so please is strongly advised **NOT** to run services inside your container.
+eg. for apache in the end of a Docker file MUST have:
+
+```
+RUN /usr/sbin/apache2ctl -D FOREGROUND
+```
+If the las `RUN` command is terminated then the whole container gets terminated, regardless the way that gets terminated.
+
+# `CMD`, `ENTRYPOINT` and `RUN` Differences:
+
+Please have a look on the following:
+* http://stackoverflow.com/questions/35452760/difference-between-cmd-and-entrypoint-in-dockefile
+* https://til.codes/docker-run-vs-cmd-vs-entrypoint/
+
+#How to run a docker image
+After the successful build of the docker an image hash is generated, please copy it and execute:
+
+```
+docker run ^paste the hash here^
+```
+
+Otherwise instead of hash you can use the name of an image. The `docker run` command by default searches on https://hub.docker.com/ for an image and downloads locally to your machine.
+
+Some common execution patterns are
+```
+docker run --name ^a representive nave for the container^ --link ^a container running a database^ -e ^param_1^=^value1^... -e ^param_n^=^valuen^ ^hash_or_a_name_from_docker_hub^
+```
+Please keep in mind these parameters for a fast reference:
+
+Param | Explanation
+---- | ---
+-ti | A usefull parameter when you run something interactive on a docker container
+-t | Just to see the output of the running software inside the docker container
+-d | To run the container as docker daemon
+
+Also you can see extra options by typing:
+```
+docker run --help
+```
+
+#How the data are stored on each docker image
+As you noticed when a docker container is terminated and is run again it losses all the stored data. In order to keep the data the **VOLUME** mechanism is used.
+
+On your dockerfile please export all the directories that keep the data that you want either to be visible from other containers or to be kept on host and used again on the next container execution. 
+
+On Dockerfile this can be specified via:
+
+```
+VOLUME ^full directory path^
+```
+
+And on `docker run` command you use the `-v` parameter to specify the volume, for example:
+On a Dockerfile we have:
+
+```
+VOLUME /var/log/
+```
+Then by running:
+
+```
+docker run -v /home/user/docker_logs/my_docker:/var/log/ ^an_image^
+```
+We can see all the contents of **image's** `/var/log` inside the **your machine's/host's** `/home/user/docker_logs/my_docker` path
+
+#Networking
+
+Most, if not all the times, your application will be needed to communicate with network. Therefore you must specify the port that your application is running. On Dockerfile this can be done via `EXPOSE` entry. 
+
+Doe example on a webserver or a web application you may want to be able to get connected via port 80 therefore on your Dockerfile you specify:
+
+```
+EXPOSE 80
+```
+
+And you run:
+
+```
+docker run -p 8000:80 ^your_image^
+```
+
+So on your browser just by typing http://0.0.0.0:8000 you automatically get the webpage that is served by the webserver running inside your docker container.
+
+# Running web applications with Docker containers
+
+For using docker for web applications, is recomended to just `EXPOSE` port 80 and then use another web server such as nginx as a reverse proxy to handle the incoming http or https connections. More info can be found on:
+
+* [[SSL Nginx reverse proxy on Debian Based Distributions]] 
+* [Apache as reverse proxy](https://www.digitalocean.com/community/tutorials/how-to-use-apache-http-server-as-reverse-proxy-using-mod_proxy-extension)
+
+Also keep in mind to modify appropriately the application to accept connections via a reverse proxy. Furthermore when you need to specify a url of the application:
+
+* For **Development** purposes use the format http://0.0.0.0:^mapped_port^.
+* For **Production** please specify your website's url that wants to get served by container.
+
+#Cheatsheet
+
+When Developing your custom image the following commands may be found helpfull.
+
+Command | Description
+--- | ---
+docker rm $(docker ps -a | awk "{print $1}") | We delete all non running containers
+docker stop $(docker ps -a | awk "{print $1}") | We stop all running containers
+
