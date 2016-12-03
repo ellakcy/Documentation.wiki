@@ -102,7 +102,7 @@ So on your browser just by typing http://0.0.0.0:8000 you automatically get the 
 
 # Running web applications with Docker containers
 
-For using docker for web applications, is recomended to just `EXPOSE` port 80 and then use another web server such as nginx as a reverse proxy to handle the incoming http or https connections. More info can be found on:
+For using docker for web applications, is recomended to just `EXPOSE` port *80* or any other Http listening port such as *449* or *8080* and then use another web server such as nginx as a reverse proxy to handle the incoming http or https connections. More info can be found on:
 
 * [[SSL Nginx reverse proxy on Debian Based Distributions]] 
 * [Apache as reverse proxy](https://www.digitalocean.com/community/tutorials/how-to-use-apache-http-server-as-reverse-proxy-using-mod_proxy-extension)
@@ -113,6 +113,8 @@ Also keep in mind to modify appropriately the application to accept connections 
 * For **Production** please specify your website's url that wants to get served by container.
 
 #Cheatsheet
+
+##Commands
 
 When Developing your custom image the following commands may be found helpfull.
 
