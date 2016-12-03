@@ -58,6 +58,8 @@ Also you can see extra options by typing:
 docker run --help
 ```
 
+Also is recomended to use docker-compose for running your container. For more info look below on [Docker Compose](#docker-compose) section.
+
 #How the data are stored on each docker image
 As you noticed when a docker container is terminated and is run again it losses all the stored data. In order to keep the data the **VOLUME** mechanism is used.
 
@@ -100,6 +102,29 @@ docker run -p 8000:80 ^your_image^
 
 So on your browser just by typing http://0.0.0.0:8000 you automatically get the webpage that is served by the webserver running inside your docker container.
 
+#Docker Compose
+##Install
+To install docker compose is recomended to use python's `pip` command:
+```
+sudo pip install docker-compose
+```
+(If command above is run with root privileges you can ommit the `sudo`)
+
+##Tutorials
+After successfull install a `docker-compose.yml` file must be created that has a specific syntax. For more info look the following **live** docker-compose.yml files
+* Moodle running with mariadb: https://github.com/ellakcy/moodle-compose/blob/master/docker-compose.yml
+* Wordpress with piwik solution: https://github.com/ellakcy/piwik-with-wordpress
+
+And of course you can see the https://docs.docker.com/compose/ for a complete tutorial.
+
+Also just by typing `docker-compose` to your command line you will also get help.
+
+##Enviromental Parameters
+When using environmental parameters on a GNU/Linux or similar environment please run docker-compose via `env` command. for more info about `env` command please type:
+```
+man env
+``` 
+To your terminal/console environment.
 # Running web applications inside Docker containers
 
 For using docker for web applications, is recomended to just `EXPOSE` port *80* or any other Http listening port such as *449* or *8080* and then use another web server such as nginx as a reverse proxy to handle the incoming http or https connections. More info can be found on:
