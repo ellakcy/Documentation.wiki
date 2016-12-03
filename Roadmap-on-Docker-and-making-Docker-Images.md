@@ -10,7 +10,7 @@ Please have a look on: https://docs.docker.com/engine/installation/
 
 #How a Docker image is created:
 All images are described by a specific file, named *Dockerfile*, and it has a specific syntax. For the syntax please have a look at: https://docs.docker.com/engine/reference/builder/ . 
-For authoring Dockerfiles [Atom](http://atom.io) editor with [language-docker](https://atom.io/packages/language-docker) plugin.
+For authoring Dockerfiles [Atom](http://atom.io) editor with [language-docker](https://atom.io/packages/language-docker) plugin is recomended.
 
 After authoring the Dockerfile you can build it by running the following commands (on a GNU/Linux or similar environment):
 ```
