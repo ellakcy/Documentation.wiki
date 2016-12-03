@@ -156,11 +156,23 @@ Same applies for mariadb:
 ```
 docker run mysql -e MYSQL_RANDOM_ROOT_PASSWORD=yes -e MYSQL_ONETIME_PASSWORD=yes -e MYSQL_USER=^a_user^ -e MYSQL_PASSWORD=^a_password^ -e MYSQL_DATABASE=^a database name^ mariadb
 ```
+#Let other people use your built image. Uploading to docker hub
+Create an user account on https://hub.docker.com/ and login. On the dashboard you will see on the up-right corner a dropdown menu that is says your username please copy that name and on a console run:
+
+```
+docker login -u ^paste_the_string_you_copied_from_dashboard_here^ -p ^your_password_you_use_for_login_to_dashoard^
+```
+Please keep in mind that when you login via command line to docker hub you keep the same password but the username is specified on the dashboard during the registration.
+
+Afterwards read [here](https://docs.docker.com/docker-hub/repos/) for more info.
+
+In other words you must use the following workflow:
+1. Run your freshly build image
+2. Commit using the apropriate tag
+3. Push it using the appropriate tag
+
 #Cheatsheet
-
-##Commands
-
-When Developing your custom image the following commands may be found helpfull.
+When Developing your custom image the following commands may be found helpfull. 
 
 Command | Description
 --- | ---
