@@ -100,7 +100,7 @@ docker run -p 8000:80 ^your_image^
 
 So on your browser just by typing http://0.0.0.0:8000 you automatically get the webpage that is served by the webserver running inside your docker container.
 
-# Running web applications with Docker containers
+# Running web applications inside Docker containers
 
 For using docker for web applications, is recomended to just `EXPOSE` port *80* or any other Http listening port such as *449* or *8080* and then use another web server such as nginx as a reverse proxy to handle the incoming http or https connections. More info can be found on:
 
@@ -112,6 +112,25 @@ Also keep in mind to modify appropriately the application to accept connections 
 * For **Development** purposes use the format http://0.0.0.0:^mapped_port^.
 * For **Production** please specify your website's url that wants to get served by container.
 
+#Database containers
+When running a database containers you must expose the following volumes:
+
+Container Name | Documentation Url | Volumes
+--- | --- | ---
+mysql | https://hub.docker.com/_/mysql/ | /var/lib/mysql
+mariadb | https://hub.docker.com/_/mariadb/ | /var/lib/mysql
+
+Also when running on production mysql is recommended to run it like that:
+
+```
+docker run mysql -e MYSQL_RANDOM_ROOT_PASSWORD=yes -e MYSQL_ONETIME_PASSWORD=yes -e MYSQL_USER=^a_user^ -e MYSQL_PASSWORD=^a_password^ -e MYSQL_DATABASE=^a database name^ mysql
+```
+
+Same applies for mariadb:
+
+```
+docker run mysql -e MYSQL_RANDOM_ROOT_PASSWORD=yes -e MYSQL_ONETIME_PASSWORD=yes -e MYSQL_USER=^a_user^ -e MYSQL_PASSWORD=^a_password^ -e MYSQL_DATABASE=^a database name^ mariadb
+```
 #Cheatsheet
 
 ##Commands
