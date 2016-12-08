@@ -84,6 +84,8 @@ docker run -v /home/user/docker_logs/my_docker:/var/log/ ^an_image^
 ```
 We can see all the contents of **image's** `/var/log` inside the **your machine's/host's** `/home/user/docker_logs/my_docker` path
 
+Please **DO** have a look on this: https://docs.docker.com/engine/tutorials/dockervolumes/
+
 #Networking
 
 Most, if not all the times, your application will be needed to communicate with network. Therefore you must specify the port that your application is running. On Dockerfile this can be done via `EXPOSE` entry. 
