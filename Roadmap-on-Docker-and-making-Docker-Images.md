@@ -5,6 +5,8 @@ Please keep in mind that:
 * *image*: Is the "recipe" for a docker container. Similar to a Virtual Machine image but different.
 * *container*: Is your image being active and running.
 
+For more about the difference between the differences of image and container please have a look on: http://stackoverflow.com/questions/23735149/docker-image-vs-container
+
 #How can I install it to my system:
 Please have a look on: https://docs.docker.com/engine/installation/
 
