@@ -62,7 +62,7 @@ docker run --help
 
 Also is recomended to use docker-compose for running your container. For more info look below on [Docker Compose](#docker-compose) section.
 
-#How the data are stored on each docker image
+#How to keep the data are stored on each docker image after I re-run a docker image into a container.
 As you noticed when a docker container is terminated and is run again it losses all the stored data. In order to keep the data the **VOLUME** mechanism is used.
 
 On your dockerfile please export all the directories that keep the data that you want either to be visible from other containers or to be kept on host and used again on the next container execution. 
