@@ -169,6 +169,7 @@ Please keep in mind that when you login via command line to docker hub you keep 
 Afterwards read [here](https://docs.docker.com/docker-hub/repos/) for more info.
 
 In other words you must use the following workflow:
+
 1. Run your freshly build image
 2. Commit using the apropriate tag
 3. Push it using the appropriate tag
