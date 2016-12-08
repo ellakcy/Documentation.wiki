@@ -1,3 +1,4 @@
+> Is recomended to use nginx as reverse proxy with the method mentioned on: https://github.com/ellakcy/Documentation/wiki/Setting-up-SSL-on-the-WordPress-container instead of this one mentioned below.
 
 ### Execute a shell on the container
 
