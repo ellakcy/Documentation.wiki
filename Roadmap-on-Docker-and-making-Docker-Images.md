@@ -124,11 +124,20 @@ And of course you can see the https://docs.docker.com/compose/ for a complete tu
 Also just by typing `docker-compose` to your command line you will also get help.
 
 ##Enviromental Parameters
-When using environmental parameters on a GNU/Linux or similar environment please run docker-compose via `env` command. for more info about `env` command please type:
+When specifying on `docker-compose.yml` values that look like `$SOMEVAR` (starting with a dollar sign) on a GNU/Linux or similar environment please run docker-compose via `env` command. 
+
+For more info about `env` command please type:
 ```
 man env
 ``` 
 To your terminal/console environment.
+
+Also inside the `Dockerfile` you can specify an in-container enviromental variable using `ENV` and run the container as:
+
+```
+docker run -e ^VARIABLE_NAME^ container_name
+``` 
+
 # Running web applications inside Docker containers
 
 For using docker for web applications, is recomended to just `EXPOSE` port *80* or any other Http listening port such as *449* or *8080* and then use another web server such as nginx as a reverse proxy to handle the incoming http or https connections. More info can be found on:
@@ -160,7 +169,42 @@ Same applies for mariadb:
 ```
 docker run mysql -e MYSQL_RANDOM_ROOT_PASSWORD=yes -e MYSQL_ONETIME_PASSWORD=yes -e MYSQL_USER=^a_user^ -e MYSQL_PASSWORD=^a_password^ -e MYSQL_DATABASE=^a database name^ mariadb
 ```
+#Use Database to your container
+
+Sometimes you need to wait till the database to start in order to perform an action eg. to setup the application or even start it. In order to acheive that please do the following:
+
+## Mysql and/or Mariadb
+1. Install mysql client.
+
+2. On your entrypoint script please do the following:
+```
+  while ! mysqladmin ping -h^DB_HOST^ -P ^DB_PORT^ --silent; do
+      echo "Connecting to ^DB_HOST^ Failed"
+      sleep 1
+  done
+```
+Where:
+* **^DB_HOST^**: The Database Host
+* **^DB_PORT^**: The Database Port
+
+## Postgresql:
+
+1. Install psql
+
+2. On your entrypoint script please do the following:
+
+```
+while ! pg_isready -h ^DB_HOST^ -p ^DB_PORT^ > /dev/null 2> /dev/null; do
+    echo "Connecting to ^DB_HOST^ Failed"
+    sleep 1
+  done
+```
+Where:
+* **^DB_HOST^**: The Database Host
+* **^DB_PORT^**: The Database Port
+
 #Let other people use your built image. Uploading to docker hub
+
 Create an user account on https://hub.docker.com/ and login. On the dashboard you will see on the up-right corner a dropdown menu that is says your username please copy that name and on a console run:
 
 ```
