@@ -5,7 +5,7 @@ If you have **NO** prior nginx installation please run:
 sudo apt-get install nginx-light
 ```
 ## Philosophy - Why to do it?
-The whole philosophy behind this it that sometimes for various reasons we do not want out site to be accessible directly from the serving webserver some reasons are:
+The whole philosophy behind this it that sometimes for various reasons we do not want our site to be accessible directly from the serving webserver some reasons are:
 
 *. Our server wants to run multiple sites hosted in Docker containers.
 *. To handle the website traffic.
