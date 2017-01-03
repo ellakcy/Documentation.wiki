@@ -7,12 +7,12 @@ sudo apt-get install nginx-light
 ## Philosophy - Why to do it?
 The whole philosophy behind this it that sometimes for various reasons we do not want our site to be accessible directly from the serving webserver some reasons are:
 
-*. Our server wants to run multiple sites hosted in Docker containers.
-*. To handle the website traffic.
+* Our server wants to run multiple sites hosted in Docker containers.
+* To handle the website traffic in various ways.
 
-Further explanations can be found on: http://stackoverflow.com/questions/224664/difference-between-proxy-server-and-reverse-proxy-server
+Further explanations regarding with the difference between reverse proxy and proxy can be found on: http://stackoverflow.com/questions/224664/difference-between-proxy-server-and-reverse-proxy-server
 
-## Setup an SSl vhost as reverse proxy
+## Setup an SSl vhost as reverse proxy on Debian and similar Linux Distos
 
 At `/etc/nginx/sites-available` create a new text file. (The following commands must be executed as **root**)
 
