@@ -7,8 +7,11 @@ Please keep in mind that:
 
 For more about the difference between the differences of image and container please have a look on: http://stackoverflow.com/questions/23735149/docker-image-vs-container
 
-#How can I install it to my system:
+#How can I install it to my system?
 Please have a look on: https://docs.docker.com/engine/installation/
+
+# What is the Difference between Docker image and a full Virtual Machine?
+Please have a look on: http://stackoverflow.com/questions/16047306/how-is-docker-different-from-a-normal-virtual-machine?rq=1
 
 #How a Docker image is created:
 All images are described by a specific file, named *Dockerfile*, and it has a specific syntax. For the syntax please have a look at: https://docs.docker.com/engine/reference/builder/ . 
