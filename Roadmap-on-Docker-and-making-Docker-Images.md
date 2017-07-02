@@ -236,3 +236,10 @@ docker ps \| grep $(docker-compose ps \| awk '{print $1}') | List a detailed inf
 docker exec ^docker_name_or_tag^ ^command^ | To exec a command inside a docker container
 export TERM=xterm | When inside a container with bash and you need to execute nano and for some reason does not start
 \* requires to `cd` to the directory containing a desired `docker-compose.yml`
+
+# Tips:
+
+1 When you change configuration in a docker-compose based solution (eg. https://mailcow.email/) after run:
+  ```
+  docker-compose stop && docker compose up -d
+  ```
