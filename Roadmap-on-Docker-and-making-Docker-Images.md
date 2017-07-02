@@ -224,6 +224,7 @@ In other words you must use the following workflow:
 3. Push it using the appropriate tag
 
 #Cheatsheet
+
 When Developing your custom image the following commands may be found helpfull. 
 
 Command | Description
