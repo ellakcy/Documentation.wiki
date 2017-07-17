@@ -8,13 +8,16 @@ Please keep in mind that:
 
 For more about the difference between the differences of image and container please have a look on: http://stackoverflow.com/questions/23735149/docker-image-vs-container
 
-#How can I install it to my system?
+# How can I install it to my system?
+
 Please have a look on: https://docs.docker.com/engine/installation/
 
 # What is the Difference between Docker image and a full Virtual Machine?
+
 Please have a look on: http://stackoverflow.com/questions/16047306/how-is-docker-different-from-a-normal-virtual-machine?rq=1
 
-#How a Docker image is created:
+# How a Docker image is created:
+
 All images are described by a specific file, named *Dockerfile*, and it has a specific syntax. For the syntax please have a look at: https://docs.docker.com/engine/reference/builder/ . 
 For authoring Dockerfiles [Atom](http://atom.io) editor with [language-docker](https://atom.io/packages/language-docker) plugin is recomended. Also you can use VS Code that has docker support too.
 
@@ -38,7 +41,8 @@ Please have a look on the following:
 * http://stackoverflow.com/questions/35452760/difference-between-cmd-and-entrypoint-in-dockefile
 * https://til.codes/docker-run-vs-cmd-vs-entrypoint/
 
-#How to run a docker image
+# How to run a docker image
+
 After the successful build of the docker an image hash is generated, please copy it and execute:
 
 ```
@@ -111,7 +115,9 @@ docker run -p 8000:80 ^your_image^
 So on your browser just by typing http://0.0.0.0:8000 you automatically get the webpage that is served by the webserver running inside your docker container.
 
 #Docker Compose
+
 ##Install
+
 To install docker compose is recomended to use python's `pip` command:
 ```
 sudo pip install docker-compose
@@ -119,6 +125,7 @@ sudo pip install docker-compose
 (If command above is run with root privileges you can ommit the `sudo`)
 
 ##Tutorials
+
 After successfull install a `docker-compose.yml` file must be created that has a specific syntax. For more info look the following **live** docker-compose.yml files
 * Moodle running with mariadb: https://github.com/ellakcy/moodle-compose/blob/master/docker-compose.yml
 * Wordpress with piwik solution: https://github.com/ellakcy/piwik-with-wordpress
@@ -224,7 +231,7 @@ In other words you must use the following workflow:
 2. Commit using the appropriate tag
 3. Push it using the appropriate tag
 
-#Cheatsheet
+# Cheatsheet
 
 When Developing your custom image the following commands may be found helpfull. 
 
