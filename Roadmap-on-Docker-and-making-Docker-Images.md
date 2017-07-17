@@ -1,4 +1,5 @@
 #What is docker
+
 Docker is the technology that allows you to isolate the execution of applications into separate, portable and scalable execution environments having minimum affect on the main system. You can consider them as lightweight virtual machines.
 
 Please keep in mind that:
