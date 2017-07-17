@@ -96,7 +96,7 @@ We can see all the contents of **image's** `/var/log` inside the **your machine'
 
 Please **DO** have a look on this: https://docs.docker.com/engine/tutorials/dockervolumes/
 
-#Networking
+# Networking
 
 Most, if not all the times, your application will be needed to communicate with network. Therefore you must specify the port that your application is running. On Dockerfile this can be done via `EXPOSE` entry. 
 
@@ -114,9 +114,9 @@ docker run -p 8000:80 ^your_image^
 
 So on your browser just by typing http://0.0.0.0:8000 you automatically get the webpage that is served by the webserver running inside your docker container.
 
-#Docker Compose
+# Docker Compose
 
-##Install
+## Install
 
 To install docker compose is recomended to use python's `pip` command:
 ```
@@ -161,7 +161,8 @@ Also keep in mind to modify appropriately the application to accept connections 
 * For **Development** purposes use the format http://0.0.0.0:^mapped_port^.
 * For **Production** please specify your website's url that wants to get served by container.
 
-#Database containers
+# Database containers
+
 When running a database containers you must expose the following volumes:
 
 Container Name | Documentation Url | Volumes
@@ -180,7 +181,7 @@ Same applies for mariadb:
 ```
 docker run mysql -e MYSQL_RANDOM_ROOT_PASSWORD=yes -e MYSQL_ONETIME_PASSWORD=yes -e MYSQL_USER=^a_user^ -e MYSQL_PASSWORD=^a_password^ -e MYSQL_DATABASE=^a database name^ mariadb
 ```
-#Use Database to your container
+# Use Database to your container
 
 Sometimes you need to wait till the database to start in order to perform an action eg. to setup the application or even start it. In order to acheive that please do the following:
 
