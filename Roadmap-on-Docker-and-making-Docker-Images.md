@@ -16,7 +16,7 @@ Please have a look on: http://stackoverflow.com/questions/16047306/how-is-docker
 
 #How a Docker image is created:
 All images are described by a specific file, named *Dockerfile*, and it has a specific syntax. For the syntax please have a look at: https://docs.docker.com/engine/reference/builder/ . 
-For authoring Dockerfiles [Atom](http://atom.io) editor with [language-docker](https://atom.io/packages/language-docker) plugin is recomended.
+For authoring Dockerfiles [Atom](http://atom.io) editor with [language-docker](https://atom.io/packages/language-docker) plugin is recomended. Also you can use VS Code that has docker support too.
 
 After authoring the Dockerfile you can build it by running the following commands (on a GNU/Linux or similar environment):
 ```
