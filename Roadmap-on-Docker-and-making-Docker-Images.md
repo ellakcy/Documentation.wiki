@@ -257,3 +257,11 @@ docker rm $(docker ps -q -f status=exited);docker rmi $(docker images -f "dangli
   ```
   docker-compose stop && docker compose up -d
   ```
+
+2 In order to keep minified your image pelase use alpine-based ones.
+
+3 You can use these commands to remove unwanted packaged to alpine-based images:
+   ```
+    apk del ^packages^ &&\
+    rm -rf /var/cache/apk/*
+   ```
