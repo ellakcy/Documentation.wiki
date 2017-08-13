@@ -287,6 +287,8 @@ To do that follow these tips to have the smallest available docker image:
   ```
   (Please replace **package1** , **package2** **unwanted_package** with the packages you want)
 
+Also have a read on: https://docs.docker.com/engine/userguide/eng-image/dockerfile_best-practices
+
 # Clean unwanted images:
 
 If you are a sysadmin of you are forded to do syadmin job ;) or just experimenting with docker images. then you can remove all the unwanted images by doing these 2 simple steps:
