@@ -127,7 +127,7 @@ sudo pip install docker-compose
 ```
 (If command above is run with root privileges you can ommit the `sudo`)
 
-##Tutorials
+## Tutorials
 
 After successfull install a `docker-compose.yml` file must be created that has a specific syntax. For more info look the following **live** docker-compose.yml files
 * Moodle running with mariadb: https://github.com/ellakcy/moodle-compose/blob/master/docker-compose.yml
