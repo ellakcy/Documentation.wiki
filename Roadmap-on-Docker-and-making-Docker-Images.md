@@ -12,6 +12,8 @@ For more about the difference between the differences of image and container ple
 
 Please have a look on: https://docs.docker.com/engine/installation/
 
+For development, testing and playing around I thing the CE edition of docker is your bull's eye option: https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/
+
 # What is the Difference between Docker image and a full Virtual Machine?
 
 Please have a look on: http://stackoverflow.com/questions/16047306/how-is-docker-different-from-a-normal-virtual-machine?rq=1
@@ -59,7 +61,7 @@ Please keep in mind these parameters for a fast reference:
 
 Param | Explanation
 ---- | ---
--ti | A usefull parameter when you run something interactive on a docker container
+-ti | A useful parameter when you run something interactive on a docker container
 -t | Just to see the output of the running software inside the docker container
 -d | To run the container as docker daemon
 
@@ -68,13 +70,13 @@ Also you can see extra options by typing:
 docker run --help
 ```
 
-Also is recomended to use docker-compose for running your container. For more info look below on [Docker Compose](#docker-compose) section.
+Also is recommended to use docker-compose for running your container. For more info look below on [Docker Compose](#docker-compose) section.
 
 # How to keep the data are stored on each docker image after I re-run a docker image into a container.
 
 As you noticed when a docker container is terminated and is run again it losses all the stored data. In order to keep the data the **VOLUME** mechanism is used.
 
-On your dockerfile please export all the directories that keep the data that you want either to be visible from other containers or to be kept on host and used again on the next container execution. 
+On your Dockerfile please export all the directories that keep the data that you want either to be visible from other containers or to be kept on host and used again on the next container execution. 
 
 On Dockerfile this can be specified via:
 
@@ -233,6 +235,76 @@ In other words you must use the following workflow:
 2. Commit using the appropriate tag
 3. Push it using the appropriate tag
 
+# Put your image on a Diet:
+
+An image takes some space and is easy to exhaust all the available disk space if running multiple images. Therefore your images should be as small as possible.
+ 
+To do that follow these tips to have the smallest available docker image:
+
+1 Use the `alpine` based images as your bade image. If not an option then try the `slim` ones, defore trying to use anything else.
+
+2 Put All `ENV` entries in one line like that:
+  ```
+   ENV \
+       ENV_VAR1="" \
+       ENV_VAR2="" \
+       ....
+       ENV_VARN=""
+  ```
+3 Try to put anything in an Enormous `RUN` section eg:
+  ```
+   RUN apt-get update && apt-get install -y \
+    aufs-tools \
+    automake \
+    build-essential \
+    curl \
+    dpkg-sig \
+    libcap-dev \
+    libsqlite3-dev \
+    mercurial \
+    reprepro \
+    ruby1.9.1 \
+    ruby1.9.1-dev \
+    s3cmd=1.1.* \
+    && rm -rf /var/lib/apt/lists/*
+  ```
+4 Clean up anything unessesary, always uninstall unwated files and packages in the **SAME** `RUN` section 
+  A simple template to use for **Debian** based images:
+  
+  ```docker
+   RUN apt-get update && apt-get install package1 package2 unwanted_package &&\
+       #Some other stuff go here
+       apt-get purge unwanted_package && apt-get autoremove && apt-get autoclean && && rm -rf /var/lib/apt/lists/*
+  ```
+
+  Also for **alpine** based images:
+
+  ```docker
+   RUN apk add --update package1 package2 unwanted_package &&\
+       #Do stuff here
+       apk del unwanted_package &&\
+       rm -rf /var/cache/apk/*
+  ```
+  (Please replace **package1** , **package2** **unwanted_package** with the packages you want)
+
+# Clean unwanted images:
+
+If you are a sysadmin of you are forded to do syadmin job ;) or just experimenting with docker images. then you can remove all the unwanted images by doing these 2 simple steps:
+
+1 List all images via:
+
+  ```
+   docker images
+  ```
+
+2 Then run:
+ 
+  ```
+    docker rmi ^image_name^
+  ```
+
+With that you can same HUGE disk space, no kidding.
+
 # Cheatsheet
 
 When Developing your custom image the following commands may be found helpfull. 
@@ -247,7 +319,7 @@ docker ps \| grep $(docker-compose ps \| awk '{print $1}') | List a detailed inf
 docker exec ^docker_name_or_tag^ ^command^ | To exec a command inside a docker container
 export TERM=xterm | When inside a container with bash and you need to execute nano and for some reason does not start
 docker rm $(docker ps -q -f status=exited);docker rmi $(docker images -f "dangling=true" -q) | Clear unwanted images and containers in order to save some disk space.
-
+docker rmi $(docker images | awk '{print $1}') | To remove ALL images from your machine regardless if are being used or not.
 
 \* requires to `cd` to the directory containing a desired `docker-compose.yml`
 
