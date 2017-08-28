@@ -321,7 +321,7 @@ docker ps \| grep $(docker-compose ps \| awk '{print $1}') | List a detailed inf
 docker exec ^docker_name_or_tag^ ^command^ | To exec a command inside a docker container
 export TERM=xterm | When inside a container with bash and you need to execute nano and for some reason does not start
 docker rm $(docker ps -q -f status=exited);docker rmi $(docker images -f "dangling=true" -q) | Clear unwanted images and containers in order to save some disk space.
-docker rmi $(docker images | awk '{print $1}') | To remove ALL images from your machine regardless if are being used or not.
+docker rmi $(docker images \| awk '{print $1}') | To remove ALL images from your machine regardless if are being used or not.
 docker images ^image_name^ \| sed -n 2p \| awk '{print $3}' | To get the latest image id of a specific image 
 
 \* requires to `cd` to the directory containing a desired `docker-compose.yml`
