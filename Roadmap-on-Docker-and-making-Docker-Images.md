@@ -20,7 +20,7 @@ Please have a look on: http://stackoverflow.com/questions/16047306/how-is-docker
 
 # How a Docker image is created:
 
-All images are described by a specific file, named *Dockerfile*, and it has a specific syntax. For the syntax please have a look at: https://docs.docker.com/engine/reference/builder/ . 
+All images are described by a specific file, named *Dockerfile*, and it has a specific syntax. For the syntax please have a look at: https://docs.docker.com/engine/reference/builder/ .
 For authoring Dockerfiles [Atom](http://atom.io) editor with [language-docker](https://atom.io/packages/language-docker) plugin is recomended. Also you can use VS Code that has docker support too.
 
 After authoring the Dockerfile you can build it by running the following commands (on a GNU/Linux or similar environment):
@@ -76,7 +76,7 @@ Also is recommended to use docker-compose for running your container. For more i
 
 As you noticed when a docker container is terminated and is run again it losses all the stored data. In order to keep the data the **VOLUME** mechanism is used.
 
-On your Dockerfile please export all the directories that keep the data that you want either to be visible from other containers or to be kept on host and used again on the next container execution. 
+On your Dockerfile please export all the directories that keep the data that you want either to be visible from other containers or to be kept on host and used again on the next container execution.
 
 On Dockerfile this can be specified via:
 
@@ -101,7 +101,7 @@ Please **DO** have a look on this: https://docs.docker.com/engine/tutorials/dock
 
 # Networking
 
-Most, if not all the times, your application will be needed to communicate with network. Therefore you must specify the port that your application is running. On Dockerfile this can be done via `EXPOSE` entry. 
+Most, if not all the times, your application will be needed to communicate with network. Therefore you must specify the port that your application is running. On Dockerfile this can be done via `EXPOSE` entry.
 
 Doe example on a webserver or a web application you may want to be able to get connected via port 80 therefore on your Dockerfile you specify:
 
@@ -137,26 +137,26 @@ And of course you can see the https://docs.docker.com/compose/ for a complete tu
 
 Also just by typing `docker-compose` to your command line you will also get help.
 
-##Enviromental Parameters
-When specifying on `docker-compose.yml` values that look like `$SOMEVAR` (starting with a dollar sign) on a GNU/Linux or similar environment please run docker-compose via `env` command. 
+## Enviromental Parameters
+When specifying on `docker-compose.yml` values that look like `$SOMEVAR` (starting with a dollar sign) on a GNU/Linux or similar environment please run docker-compose via `env` command.
 
 For more info about `env` command please type:
 ```
 man env
-``` 
+```
 To your terminal/console environment.
 
 Also inside the `Dockerfile` you can specify an in-container enviromental variable using `ENV` and run the container as:
 
 ```
 docker run -e ^VARIABLE_NAME^ container_name
-``` 
+```
 
 # Running web applications inside Docker containers
 
 For using docker for web applications, is recomended to just `EXPOSE` port *80* or any other Http listening port such as *449* or *8080* and then use another web server such as nginx as a reverse proxy to handle the incoming http or https connections. More info can be found on:
 
-* [[SSL Nginx reverse proxy on Debian Based Distributions]] 
+* [[SSL Nginx reverse proxy on Debian Based Distributions]]
 * [Apache as reverse proxy](https://www.digitalocean.com/community/tutorials/how-to-use-apache-http-server-as-reverse-proxy-using-mod_proxy-extension)
 
 Also keep in mind to modify appropriately the application to accept connections via a reverse proxy. Furthermore when you need to specify a url of the application:
@@ -218,7 +218,7 @@ Where:
 * **^DB_HOST^**: The Database Host
 * **^DB_PORT^**: The Database Port
 
-#Let other people use your built image. Uploading to docker hub
+# Let other people use your built image. Uploading to docker hub
 
 Create an user account on https://hub.docker.com/ and login. On the dashboard you will see on the up-right corner a dropdown menu that is says your username please copy that name and on a console run:
 
@@ -238,7 +238,7 @@ In other words you must use the following workflow:
 # Put your image on a Diet:
 
 An image takes some space and is easy to exhaust all the available disk space if running multiple images. Therefore your images should be as small as possible.
- 
+
 To do that follow these tips to have the smallest available docker image:
 
 1 Use the `alpine` based images as your bade image. If not an option then try the `slim` ones, defore trying to use anything else.
@@ -268,9 +268,9 @@ To do that follow these tips to have the smallest available docker image:
     s3cmd=1.1.* \
     && rm -rf /var/lib/apt/lists/*
   ```
-4 Clean up anything unessesary, always uninstall unwated files and packages in the **SAME** `RUN` section 
+4 Clean up anything unessesary, always uninstall unwated files and packages in the **SAME** `RUN` section
   A simple template to use for **Debian** based images:
-  
+
   ```docker
    RUN apt-get update && apt-get install package1 package2 unwanted_package &&\
        #Some other stuff go here
@@ -300,7 +300,7 @@ If you are a sysadmin of you are forded to do syadmin job ;) or just experimenti
   ```
 
 2 Then run:
- 
+
   ```
     docker rmi ^image_name^
   ```
@@ -309,7 +309,7 @@ With that you can same HUGE disk space, no kidding.
 
 # Cheatsheet
 
-When Developing your custom image the following commands may be found helpfull. 
+When Developing your custom image the following commands may be found helpfull.
 
 Command | Description
 --- | ---
@@ -322,7 +322,7 @@ docker exec ^docker_name_or_tag^ ^command^ | To exec a command inside a docker c
 export TERM=xterm | When inside a container with bash and you need to execute nano and for some reason does not start
 docker rm $(docker ps -q -f status=exited);docker rmi $(docker images -f "dangling=true" -q) | Clear unwanted images and containers in order to save some disk space.
 docker rmi $(docker images \| awk '{print $1}') | To remove ALL images from your machine regardless if are being used or not.
-docker images ^image_name^ \| sed -n 2p \| awk '{print $3}' | To get the latest image id of a specific image 
+docker images ^image_name^ \| sed -n 2p \| awk '{print $3}' | To get the latest image id of a specific image
 
 \* requires to `cd` to the directory containing a desired `docker-compose.yml`
 
