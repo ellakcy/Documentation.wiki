@@ -340,3 +340,9 @@ docker images ^image_name^ \| sed -n 2p \| awk '{print $3}' | To get the latest 
     apk del ^packages^ &&\
     rm -rf /var/cache/apk/*
    ```
+4 When you want manually to run newer versions of the images then is recomended to run:
+  
+  ```
+    docker-compose rm && docker-compose up
+  ``` 
+  Also this is usefull to clean named containers during image building via docker-compose.
