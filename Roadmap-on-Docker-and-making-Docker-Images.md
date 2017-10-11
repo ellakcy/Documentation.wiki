@@ -345,4 +345,9 @@ docker images ^image_name^ \| sed -n 2p \| awk '{print $3}' | To get the latest 
   ```
     docker-compose rm && docker-compose up
   ``` 
+  Or for **production** use:
+
+  ```
+    docker-compose stop && docker-compose rm && docker-compose up -d
+  ``` 
   Also this is usefull to clean named containers during image building via docker-compose.
