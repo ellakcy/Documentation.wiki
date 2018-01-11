@@ -99,6 +99,24 @@ We can see all the contents of **image's** `/var/log` inside the **your machine'
 
 Please **DO** have a look on this: https://docs.docker.com/engine/tutorials/dockervolumes/
 
+## Docker-compose & volumes
+On docker `compose.yml` you can noun volumes like that:
+
+```yml
+volumes:
+ - '^local_path^:^remote_path^:^flags^'
+```
+Where:
+
+* __^local_path^__ : Path of the folder located in the Hosts's filesystem.
+* __^remote_path^__ : Path on Image's filesystem tha has been exposed as `VOLUME` in dockerfile
+* __^flags^__ : An __optional__ parameter that affect the permisions on the local folder that the volume has been mounted. Please look the table bellow:
+ 
+   Flag | Description
+   --- | ---
+   ro | The volume has been mounted with read only permissions.
+   Z | The volume is mounted with the hosts's filesystem permissions.
+
 # Networking
 
 Most, if not all the times, your application will be needed to communicate with network. Therefore you must specify the port that your application is running. On Dockerfile this can be done via `EXPOSE` entry.
