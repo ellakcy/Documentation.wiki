@@ -369,3 +369,13 @@ docker images ^image_name^ \| sed -n 2p \| awk '{print $3}' | To get the latest 
     docker-compose stop && docker-compose rm && docker-compose up -d
   ``` 
   Also this is usefull to clean named containers during image building via docker-compose.
+
+5 An alternative way to remove unwanted images over a docker-compose build is
+  
+  ```
+   docker-compose down
+  ```
+  Also there is the following options as well:
+
+  * `-v` to remove any volumes
+  * `-rmi all` to remove all the images 
